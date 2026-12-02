@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12251f">
+  <meta name="description" content="Competitive TCG player, judge, and coach. Explore tournament results and coaching services.">
+  <title>Your Name — TCG Player, Judge &amp; Coach</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17231e;
+      --muted: #6b756d;
+      --paper: #f5f4ed;
+      --card: #fffefa;
+      --green: #214b3b;
+      --lime: #d3ef75;
+      --line: #e5e5da;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    .coach-banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      min-height: 54px;
+      padding: .7rem 1.25rem;
+      background: var(--lime);
+      color: #15241b;
+      text-align: center;
+      font-size: .79rem;
+      font-weight: 650;
+      letter-spacing: .025em;
+    }
+
+    .coach-banner p { margin: 0; }
+
+    .coach-banner a {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      font-weight: 800;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      white-space: nowrap;
+    }
+
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 1.45rem 2rem;
+    }
+
+    .wordmark {
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .wordmark span { color: #819245; }
+
+    nav { display: flex; gap: 1.8rem; }
+
+    nav a {
+      color: #59635b;
+      font-size: .79rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    nav a:hover, nav a:focus-visible { color: var(--green); }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: var(--green);
+      color: #fbfbf1;
+    }
+
+    .hero::after {
+      position: absolute;
+      top: -190px;
+      right: -120px;
+      width: 590px;
+      height: 590px;
+      border: 1px solid rgb(255 255 255 / 13%);
+      border-radius: 50%;
+      box-shadow: 0 0 0 55px rgb(255 255 255 / 3%), 0 0 0 110px rgb(255 255 255 / 3%);
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 250px;
+      align-items: center;
+      gap: 4rem;
+      max-width: 1160px;
+      min-height: 390px;
+      margin: 0 auto;
+      padding: 5rem 2rem 5.2rem;
+    }
+
+    .eyebrow {
+      margin: 0 0 1.2rem;
+      color: #c8d79c;
+      font-size: .7rem;
+      font-weight: 800;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      max-width: 700px;
+      margin-bottom: 1.1rem;
+      font-family: var(--serif);
+      font-size: clamp(3rem, 7vw, 5.7rem);
+      font-weight: 400;
+      letter-spacing: -.055em;
+      line-height: .98;
+    }
+
+    h1 em { color: var(--lime); font-weight: 400; }
+
+    .hero-copy {
+      max-width: 550px;
+      margin-bottom: 1.8rem;
+      color: #d2dbd2;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem; }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: .75rem 1.15rem;
+      border: 1px solid var(--lime);
+      border-radius: 3px;
+      background: var(--lime);
+      color: #17251c;
+      font-size: .79rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform .18s ease, background .18s ease;
+    }
+
+    .button:hover { transform: translateY(-2px); background: #e1f59c; }
+
+    .text-link {
+      color: #f7f8ec;
+      font-size: .8rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .text-link span { margin-left: .3rem; color: var(--lime); }
+
+    .hero-mark {
+      display: grid;
+      width: 220px;
+      height: 220px;
+      place-items: center;
+      justify-self: center;
+      border: 1px solid rgb(255 255 255 / 24%);
+      border-radius: 50%;
+      color: var(--lime);
+      font-family: var(--serif);
+      font-size: 6rem;
+      font-style: italic;
+      transform: rotate(-8deg);
+    }
+
+    main { max-width: 1160px; margin: 0 auto; padding: 0 2rem; }
+
+    .intro-row {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 2rem;
+      padding: 5rem 0 2.2rem;
+    }
+
+    .section-label {
+      margin-bottom: .8rem;
+      color: #82904e;
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin-bottom: 0;
+      font-family: var(--serif);
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      font-weight: 400;
+      letter-spacing: -.04em;
+      line-height: 1.08;
+    }
+
+    .section-note {
+      max-width: 330px;
+      margin: 0 0 .25rem;
+      color: var(--muted);
+      font-size: .88rem;
+      line-height: 1.65;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--line);
+      background: var(--card);
+    }
+
+    .skill {
+      min-height: 185px;
+      padding: 1.7rem 1.8rem;
+    }
+
+    .skill + .skill { border-left: 1px solid var(--line); }
+
+    .skill-number {
+      display: block;
+      margin-bottom: 1.2rem;
+      color: #8a9656;
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-style: italic;
+    }
+
+    .skill h3 {
+      margin-bottom: .55rem;
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      font-weight: 400;
+    }
+
+    .skill p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: .82rem;
+      line-height: 1.6;
+    }
+
+    .results-section { padding-bottom: 5.5rem; }
+
+    .results-heading { padding-top: 5rem; }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 2.2rem;
+    }
+
+    .result-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--card);
+    }
+
+    .result-top {
+      display: flex;
+      min-height: 88px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 1.35rem;
+      background: #e9eee2;
+    }
+
+    .result-card:nth-child(2) .result-top { background: #eee9dc; }
+    .result-card:nth-child(3) .result-top { background: #e7e9e9; }
+
+    .result-top h3 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 400;
+    }
+
+    .result-top span {
+      color: #6d776b;
+      font-size: .65rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .result-list { margin: 0; padding: 0 1.35rem; list-style: none; }
+
+    .result-list li {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: .75rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .result-list li:last-child { border-bottom: 0; }
+
+    .event { font-size: .79rem; font-weight: 700; }
+
+    .event small {
+      display: block;
+      margin-top: .3rem;
+      color: var(--muted);
+      font-size: .7rem;
+      font-weight: 500;
+    }
+
+    .placement {
+      align-self: start;
+      padding: .34rem .5rem;
+      border-radius: 2px;
+      background: #f0f3e5;
+      color: #45572e;
+      font-size: .68rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .coaching {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      margin-bottom: 5rem;
+      padding: 2.2rem 2.5rem;
+      background: #e8eddd;
+    }
+
+    .coaching h2 { margin-bottom: .55rem; font-size: 2rem; }
+
+    .coaching p {
+      max-width: 570px;
+      margin-bottom: 0;
+      color: #59645a;
+      font-size: .85rem;
+      line-height: 1.65;
+    }
+
+    .coaching .button { flex: 0 0 auto; border-color: var(--green); background: var(--green); color: white; }
+    .coaching .button:hover { background: #2e5b48; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .74rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 1.35rem 2rem;
+    }
+
+    @media (max-width: 700px) {
+      .coach-banner { flex-wrap: wrap; gap: .3rem .6rem; font-size: .72rem; }
+      .site-header { padding: 1.2rem 1.25rem; }
+      nav { gap: .9rem; }
+      nav a { font-size: .72rem; }
+      .hero-inner { grid-template-columns: 1fr; min-height: auto; gap: 2rem; padding: 4rem 1.25rem; }
+      .hero-mark { display: none; }
+      main { padding: 0 1.25rem; }
+      .intro-row { align-items: start; flex-direction: column; gap: 1rem; padding-top: 3.7rem; }
+      .skills-grid, .results-grid { grid-template-columns: 1fr; }
+      .skill { min-height: 0; padding: 1.35rem; }
+      .skill + .skill { border-top: 1px solid var(--line); border-left: 0; }
+      .skill-number { margin-bottom: .7rem; }
+      .results-heading { padding-top: 3.8rem; }
+      .results-section { padding-bottom: 3.8rem; }
+      .coaching { align-items: start; flex-direction: column; margin-bottom: 3.5rem; padding: 1.7rem; }
+      .footer-inner { flex-direction: column; padding: 1.2rem 1.25rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="coach-banner" aria-label="Coaching services">
+    <p>Want to level up your game? One-on-one TCG coaching is open.</p>
+    <a href="mailto:your.email@example.com?subject=TCG%20coaching">Explore coaching <span aria-hidden="true">↗</span></a>
+  </aside>
+
+  <header class="site-header">
+    <a class="wordmark" href="#" aria-label="Your Name, home">YOUR NAME<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#results">Results</a>
+      <a href="#coaching">Coaching</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="about">
+    <div class="hero-inner">
+      <div>
+        <p class="eyebrow">TCG player · judge · coach</p>
+        <h1>Play with purpose.<br><em>Win with practice.</em></h1>
+        <p class="hero-copy">I’m [Your Name] — a competitive trading card game player and community mentor. I help players sharpen their strategy, build confidence, and enjoy every match.</p>
+        <div class="hero-links">
+          <a class="button" href="#results">View my results <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="mailto:your.email@example.com">Get in touch <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="hero-mark" aria-hidden="true">YN</div>
+    </div>
+  </section>
+
+  <main>
+    <section aria-labelledby="skills-title">
+      <div class="intro-row">
+        <div>
+          <p class="section-label">What I bring to the table</p>
+          <h2 id="skills-title">Experience beyond<br>the next round.</h2>
+        </div>
+        <p class="section-note">From competitive play to welcoming new players, I’m passionate about making every part of the TCG community stronger.</p>
+      </div>
+      <div class="skills-grid">
+        <article class="skill">
+          <span class="skill-number">01</span>
+          <h3>Organized play</h3>
+          <p>[Add your league, event operations, community-building, or tournament organizing experience.]</p>
+        </article>
+        <article class="skill">
+          <span class="skill-number">02</span>
+          <h3>Judging</h3>
+          <p>[Add your judge level, games you judge, events staffed, or rules expertise.]</p>
+        </article>
+        <article class="skill">
+          <span class="skill-number">03</span>
+          <h3>Coaching</h3>
+          <p>[Describe who you coach, your approach, and the skills or formats you specialize in.]</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="results-section" id="results" aria-labelledby="results-title">
+      <div class="intro-row results-heading">
+        <div>
+          <p class="section-label">The record speaks</p>
+          <h2 id="results-title">Tournament results.</h2>
+        </div>
+        <p class="section-note">A selection of finishes across my favorite games. Replace each sample entry with your verified event results.</p>
+      </div>
+      <div class="results-grid">
+        <article class="result-card">
+          <div class="result-top">
+            <h3>Pokémon TCG</h3>
+            <span>Results</span>
+          </div>
+          <ul class="result-list">
+            <li><span class="event">[Event name]<small>[City] · [Year]</small></span><span class="placement">[Placement]</span></li>
+            <li><span class="event">[Event name]<small>[City] · [Year]</small></span><span class="placement">[Placement]</span></li>
+            <li><span class="event">[Event name]<small>[City] · [Year]</small></span><span class="placement">[Placement]</span></li>
+          </ul>
+        </article>
+        <article class="result-card">
+          <div class="result-top">
+            <h3>Yu-Gi-Oh!</h3>
+            <span>Results</span>
+          </div>
+          <ul class="result-list">
+            <li><span class="event">[Event name]<small>[City] · [Year]</small></span><span class="placement">[Placement]</span></li>
+            <li><span class="event">[Event name]<small>[City] · [Year]</small></span><span class="placement">[Placement]</span></li>
+            <li><span class="event">[Event name]<small>[City] · [Year]</small></span><span class="placement">[Placement]</span></li>
+          </ul>
+        </article>
+        <article class="result-card">
+          <div class="result-top">
+            <h3>Magic: The Gathering</h3>
+            <span>Results</span>
+          </div>
+          <ul class="result-list">
+            <li><span class="event">[Event name]<small>[City] · [Year]</small></span><span class="placement">[Placement]</span></li>
+            <li><span class="event">[Event name]<small>[City] · [Year]</small></span><span class="placement">[Placement]</span></li>
+            <li><span class="event">[Event name]<small>[City] · [Year]</small></span><span class="placement">[Placement]</span></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="coaching" id="coaching" aria-labelledby="coaching-title">
+      <div>
+        <p class="section-label">One-on-one coaching</p>
+        <h2 id="coaching-title">Your next best play starts here.</h2>
+        <p>Get focused feedback on deck-building, matchup planning, and in-game decision-making. Sessions are tailored to your goals and experience level.</p>
+      </div>
+      <a class="button" href="mailto:your.email@example.com?subject=TCG%20coaching">Book a coaching session <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© <span id="year">2026</span> [Your Name]. All rights reserved.</span>
+      <a href="mailto:your.email@example.com">your.email@example.com</a>
+    </div>
+  </footer>
+</body>
+</html>
