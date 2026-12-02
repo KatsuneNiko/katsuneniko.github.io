@@ -3,21 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#12251f">
+  <meta name="theme-color" content="#171216">
   <meta name="description" content="Competitive TCG player, judge, and coach. Explore tournament results and coaching services.">
   <title>Your Name — TCG Player, Judge &amp; Coach</title>
   <style>
     :root {
-      color-scheme: light;
-      --ink: #17231e;
-      --muted: #6b756d;
-      --paper: #f5f4ed;
-      --card: #fffefa;
-      --green: #214b3b;
-      --lime: #d3ef75;
-      --line: #e5e5da;
-      --serif: Georgia, "Times New Roman", serif;
-      --sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+      color-scheme: dark;
+      --ink: #f4e9ed;
+      --muted: #c1aeb6;
+      --paper: #171216;
+      --card: #21191e;
+      --surface-high: #2b2027;
+      --pink: #ffb3a5;
+      --pink-strong: #f28a85;
+      --rose: #74304b;
+      --line: #4a3942;
+      --serif: "Roboto", "Avenir Next", Avenir, "Segoe UI", sans-serif;
+      --sans: "Roboto", "Avenir Next", Avenir, "Segoe UI", sans-serif;
     }
 
     * { box-sizing: border-box; }
@@ -30,6 +32,7 @@
       color: var(--ink);
       font-family: var(--sans);
       -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
     }
 
     a { color: inherit; }
@@ -41,12 +44,13 @@
       gap: 1rem;
       min-height: 54px;
       padding: .7rem 1.25rem;
-      background: var(--lime);
-      color: #15241b;
+      background: var(--rose);
+      color: var(--pink);
       text-align: center;
       font-size: .79rem;
       font-weight: 650;
       letter-spacing: .025em;
+      box-shadow: 0 2px 6px rgb(0 0 0 / 24%);
     }
 
     .coach-banner p { margin: 0; }
@@ -78,24 +82,24 @@
       text-transform: uppercase;
     }
 
-    .wordmark span { color: #819245; }
+    .wordmark span { color: var(--pink); }
 
     nav { display: flex; gap: 1.8rem; }
 
     nav a {
-      color: #59635b;
+      color: var(--muted);
       font-size: .79rem;
       font-weight: 650;
       text-decoration: none;
     }
 
-    nav a:hover, nav a:focus-visible { color: var(--green); }
+    nav a:hover, nav a:focus-visible { color: var(--pink); }
 
     .hero {
       position: relative;
       overflow: hidden;
-      background: var(--green);
-      color: #fbfbf1;
+      background: var(--surface-high);
+      color: var(--ink);
     }
 
     .hero::after {
@@ -126,7 +130,7 @@
 
     .eyebrow {
       margin: 0 0 1.2rem;
-      color: #c8d79c;
+      color: var(--pink);
       font-size: .7rem;
       font-weight: 800;
       letter-spacing: .17em;
@@ -145,12 +149,12 @@
       line-height: .98;
     }
 
-    h1 em { color: var(--lime); font-weight: 400; }
+    h1 em { color: var(--pink); font-weight: 500; }
 
     .hero-copy {
       max-width: 550px;
       margin-bottom: 1.8rem;
-      color: #d2dbd2;
+      color: var(--muted);
       font-size: 1rem;
       line-height: 1.7;
     }
@@ -163,26 +167,27 @@
       justify-content: center;
       min-height: 46px;
       padding: .75rem 1.15rem;
-      border: 1px solid var(--lime);
-      border-radius: 3px;
-      background: var(--lime);
-      color: #17251c;
+      border: 1px solid var(--pink);
+      border-radius: 999px;
+      background: var(--pink);
+      color: #321b21;
       font-size: .79rem;
       font-weight: 800;
       text-decoration: none;
-      transition: transform .18s ease, background .18s ease;
+      transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+      box-shadow: 0 2px 5px rgb(0 0 0 / 25%);
     }
 
-    .button:hover { transform: translateY(-2px); background: #e1f59c; }
+    .button:hover { transform: translateY(-2px); background: #ffd1c8; box-shadow: 0 5px 12px rgb(0 0 0 / 30%); }
 
     .text-link {
-      color: #f7f8ec;
+      color: var(--ink);
       font-size: .8rem;
       font-weight: 700;
       text-decoration: none;
     }
 
-    .text-link span { margin-left: .3rem; color: var(--lime); }
+    .text-link span { margin-left: .3rem; color: var(--pink); }
 
     .hero-mark {
       display: grid;
@@ -190,9 +195,9 @@
       height: 220px;
       place-items: center;
       justify-self: center;
-      border: 1px solid rgb(255 255 255 / 24%);
+      border: 1px solid rgb(255 179 165 / 34%);
       border-radius: 50%;
-      color: var(--lime);
+      color: var(--pink);
       font-family: var(--serif);
       font-size: 6rem;
       font-style: italic;
@@ -211,7 +216,7 @@
 
     .section-label {
       margin-bottom: .8rem;
-      color: #82904e;
+      color: var(--pink-strong);
       font-size: .68rem;
       font-weight: 800;
       letter-spacing: .16em;
@@ -238,8 +243,11 @@
     .skills-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
+      gap: 0;
       border: 1px solid var(--line);
+      border-radius: 18px;
       background: var(--card);
+      box-shadow: 0 2px 8px rgb(0 0 0 / 18%);
     }
 
     .skill {
@@ -252,7 +260,7 @@
     .skill-number {
       display: block;
       margin-bottom: 1.2rem;
-      color: #8a9656;
+      color: var(--pink-strong);
       font-family: var(--serif);
       font-size: 1.1rem;
       font-style: italic;
@@ -286,7 +294,9 @@
     .result-card {
       overflow: hidden;
       border: 1px solid var(--line);
+      border-radius: 18px;
       background: var(--card);
+      box-shadow: 0 2px 8px rgb(0 0 0 / 18%);
     }
 
     .result-top {
@@ -295,11 +305,11 @@
       align-items: center;
       justify-content: space-between;
       padding: 1.25rem 1.35rem;
-      background: #e9eee2;
+      background: #38232d;
     }
 
-    .result-card:nth-child(2) .result-top { background: #eee9dc; }
-    .result-card:nth-child(3) .result-top { background: #e7e9e9; }
+    .result-card:nth-child(2) .result-top { background: #40232f; }
+    .result-card:nth-child(3) .result-top { background: #34242d; }
 
     .result-top h3 {
       margin: 0;
@@ -309,7 +319,7 @@
     }
 
     .result-top span {
-      color: #6d776b;
+      color: var(--pink);
       font-size: .65rem;
       font-weight: 800;
       letter-spacing: .1em;
@@ -342,8 +352,8 @@
       align-self: start;
       padding: .34rem .5rem;
       border-radius: 2px;
-      background: #f0f3e5;
-      color: #45572e;
+      background: #4b2938;
+      color: #ffd0c5;
       font-size: .68rem;
       font-weight: 800;
       white-space: nowrap;
@@ -356,7 +366,9 @@
       gap: 2rem;
       margin-bottom: 5rem;
       padding: 2.2rem 2.5rem;
-      background: #e8eddd;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: #34212a;
     }
 
     .coaching h2 { margin-bottom: .55rem; font-size: 2rem; }
@@ -364,18 +376,18 @@
     .coaching p {
       max-width: 570px;
       margin-bottom: 0;
-      color: #59645a;
+      color: var(--muted);
       font-size: .85rem;
       line-height: 1.65;
     }
 
-    .coaching .button { flex: 0 0 auto; border-color: var(--green); background: var(--green); color: white; }
-    .coaching .button:hover { background: #2e5b48; }
+    .coaching .button { flex: 0 0 auto; }
 
     footer {
       border-top: 1px solid var(--line);
       color: var(--muted);
       font-size: .74rem;
+      background: #141014;
     }
 
     .footer-inner {
